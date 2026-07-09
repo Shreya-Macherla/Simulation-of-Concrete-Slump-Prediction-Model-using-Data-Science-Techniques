@@ -25,10 +25,15 @@ This project evaluates 8 regression models on the UCI Concrete Slump Test datase
 | Linear Regression | 6.24 | 0.261 | 0.089 |
 | Ridge | 6.24 | 0.259 | 0.117 |
 | Lasso | 6.61 | 0.170 | 0.125 |
-| Gradient Boosting | 7.04 | 0.059 | 0.031 |
+| Gradient Boosting | 6.95 | 0.083 | 0.033 |
 | Decision Tree | 10.83 | -1.228 | -0.335 |
 
 > SVR achieves best test R² (0.478). Random Forest shows strongest cross-validation consistency (CV R²=0.193), suggesting better generalisation for unseen compositions.
+
+All numbers above are reproducible: run `python analysis.py` with the included
+`slump_test.data` (real UCI dataset, committed in this repo) and compare its printed summary
+table to this one. Gradient Boosting can drift by a few hundredths between scikit-learn
+versions; the rest is deterministic (fixed `random_state=42` split).
 
 ## Dataset
 
